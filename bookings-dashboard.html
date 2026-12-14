@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Bookings Dashboard | Agabus Fotoz</title>
+<link rel="stylesheet" href="bookings-dashboard.css">
+</head>
+<body>
+
+<div class="gate" id="gate">
+  <form class="gate-card" id="gateForm">
+    <h1>Agabus Fotoz</h1>
+    <p>Bookings dashboard</p>
+    <input type="password" id="pinInput" inputmode="numeric" autocomplete="current-password" placeholder="Enter PIN" required>
+    <button class="btn primary" type="submit">Open dashboard</button>
+    <p class="gate-err" id="gateErr" role="alert"></p>
+    <a class="back" href="./">&larr; Back to website</a>
+  </form>
+</div>
+
+<div class="app" id="app" hidden>
+  <header class="top">
+    <div>
+      <h1>Bookings</h1>
+      <p class="sub" id="modeLine"></p>
+    </div>
+    <div class="top-actions">
+      <button class="btn ghost" id="refreshBtn" type="button">Refresh</button>
+      <button class="btn ghost" id="csvBtn" type="button">Export CSV</button>
+      <button class="btn ghost" id="printBtn" type="button">Print</button>
+      <a class="btn ghost" href="./">Website</a>
+      <button class="btn ghost" id="lockBtn" type="button">Lock</button>
+    </div>
+  </header>
+
+  <section class="stats" id="stats"></section>
+
+  <section class="grid2">
+    <div class="card">
+      <h2>Upcoming shoots</h2>
+      <div id="upcoming"></div>
+    </div>
+    <div class="card">
+      <h2>Bookings by service</h2>
+      <div id="chartService"></div>
+      <h2 class="mt">By status</h2>
+      <div id="chartStatus"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="toolbar">
+      <input type="search" id="search" placeholder="Search name, phone, reference…">
+      <select id="statusFilter"><option value="">All statuses</option></select>
+      <select id="serviceFilter"><option value="">All services</option></select>
+      <label class="chk"><input type="checkbox" id="upcomingOnly"> Upcoming only</label>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Ref</th><th>Client</th><th>Phone</th><th>Service</th><th>Shoot date</th><th>Express</th><th>Status</th><th>Booked</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p class="empty" id="empty" hidden></p>
+  </section>
+</div>
+
+<dialog id="detail"><div class="dlg" id="dlgBody"></div></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="agabus-config.js"></script>
+<script src="agabus-store.js"></script>
+<script src="bookings-dashboard.js"></script>
+</body>
+</html>
